@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Humanoit 简体中文",
+  "version": "1.3.0",
+  "description": "为 Humanoit 网页编辑器添加本地简体中文界面。",
+  "permissions": [
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "https://humanoit.dev/*"
+      ],
+      "js": [
+        "zh-CN.js",
+        "zh-CN-extra.js",
+        "zh-CN-ui.js",
+        "zh-CN-global.js",
+        "canvas-bridge.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "css": [
+        "localized-pseudo.css"
+      ]
+    },
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "https://humanoit.dev/*"
+      ],
+      "js": [
+        "zh-CN.js",
+        "zh-CN-extra.js",
+        "zh-CN-ui.js",
+        "zh-CN-global.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

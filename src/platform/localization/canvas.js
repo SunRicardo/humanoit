@@ -1,8 +1,9 @@
 import base from './zh-CN.js'
 import extra from './zh-CN-extra.js'
 import ui from './zh-CN-ui.js'
+import '../../../plugins/humanoit-zh-CN/zh-CN-global.js'
 
-const dictionary=Object.freeze({...base,...extra,...ui})
+const dictionary=Object.freeze({...base,...extra,...ui,...globalThis.HUMANOIT_ZH_CN_GLOBAL})
 const contextType=globalThis.CanvasRenderingContext2D
 let locale='zh-CN'
 

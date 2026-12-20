@@ -1,9 +1,10 @@
 import base from './zh-CN.js'
 import extra from './zh-CN-extra.js'
 import ui from './zh-CN-ui.js'
+import '../../../plugins/humanoit-zh-CN/zh-CN-global.js'
 import {setCanvasLocale} from './canvas.js'
 
-const dictionary=Object.freeze({...base,...extra,...ui})
+const dictionary=Object.freeze({...base,...extra,...ui,...globalThis.HUMANOIT_ZH_CN_GLOBAL})
 const hostId = "humanoit-locale-control";
 const textState = new WeakMap();
 const attributeState = new WeakMap();
@@ -12,7 +13,6 @@ const userContentSelector = [
   ".pg-project-tab-name",
   ".pg-welcome-project-name",
   ".pg-welcome-project-path",
-  ".preset-name",
   ".project-name"
 ].join(",");
 const ignoredTextTags = new Set(["CODE", "PRE", "SCRIPT", "STYLE", "TEXTAREA"]);
@@ -184,7 +184,18 @@ function translatedValue(source) {
 }
 
 function isInUserContent(element) {
-  return Boolean(element.closest(userContentSelector));
+  if (element.closest(userContentSelector)) return true;
+
+  const presetName = element.closest(".preset-name");
+  if (!presetName) return false;
+
+  // Humanoit uses this class for built-in and saved preset cards. Translate
+  // known built-in labels while leaving arbitrary user-entered names alone.
+  const source = Array.from(presetName.childNodes, node => {
+    if (node.nodeType === Node.TEXT_NODE) return textState.get(node)?.source ?? node.nodeValue ?? "";
+    return node.textContent ?? "";
+  }).join("");
+  return lookup(source) === undefined;
 }
 
 function translateText(node) {
