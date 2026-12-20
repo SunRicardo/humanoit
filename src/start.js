@@ -8,6 +8,8 @@ const entries={
   face:()=>import('./precision/studio.js')
 }
 async function start(){
+  const {startLocalTranslation}=await import('./platform/localization/index.js')
+  await startLocalTranslation()
   const entry=document.querySelector('#app[data-entry]').dataset.entry
   if(entry==='editor'){
     const {initLocale}=await import('./app/i18n/editor-locale.js')

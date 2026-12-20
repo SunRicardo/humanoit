@@ -15,13 +15,62 @@ const types={'.js':'text/javascript','.zip':'application/zip','.html':'text/html
   '.json':'application/json','.txt':'text/plain; charset=utf-8','.png':'image/png','.webp':'image/webp',
   '.jpg':'image/jpeg','.woff':'font/woff','.woff2':'font/woff2','.svg':'image/svg+xml'}
 
-export function webServer(download,coffeeOptions,usageOptions,previous){
+export function webServer(download,coffeeOptions,usageOptions,previous,localOptions={}){
   const coffee=coffeeRoutes(coffeeOptions)
   let usage
   try{usage=usageRoutes(usageOptions)}
   catch(error){console.error('Usage storage unavailable',error.code||error.message)}
-  const server=createServer(async(req,res)=>{
+  const idleAfterMs=Number(localOptions.idleAfterMs)||0
+  let idleTimer
+  let heartbeatTimer
+  let idleShutdownStarted=false
+  let server
+  const frontendConnections=new Set()
+  const scheduleIdleShutdown=()=>{
+    if(!idleAfterMs||idleShutdownStarted||frontendConnections.size)return
+    clearTimeout(idleTimer)
+    idleTimer=setTimeout(async()=>{
+      if(idleShutdownStarted||frontendConnections.size)return
+      idleShutdownStarted=true
+      const minutes=Math.ceil(idleAfterMs/60000)
+      console.log('No frontend connection for '+minutes+(minutes===1?' minute':' minutes')+'. Closing local Humanoit.')
+      try{await localOptions.onIdle?.()}
+      catch(error){console.error('Companion shutdown failed',error.code||error.message)}
+      if(server.listening){
+        server.close()
+        server.closeAllConnections?.()
+      }
+    },idleAfterMs)
+    idleTimer.unref?.()
+  }
+  server=createServer(async(req,res)=>{
     try{
+      if(idleAfterMs&&req.url.split('?')[0]==='/__humanoit/heartbeat'){
+        if(req.method!=='GET'){
+          req.resume()
+          return res.writeHead(405,{Allow:'GET','Cache-Control':'no-store'}).end()
+        }
+        const origin=req.headers.origin
+        const allowedOrigins=localOptions.port?[`http://localhost:${localOptions.port}`,`http://127.0.0.1:${localOptions.port}`]:[]
+        if(origin&&allowedOrigins.length&&!allowedOrigins.includes(origin)){
+          req.resume()
+          return res.writeHead(403,{'Cache-Control':'no-store'}).end()
+        }
+        req.resume()
+        clearTimeout(idleTimer)
+        frontendConnections.add(res)
+        res.on('close',()=>{
+          frontendConnections.delete(res)
+          scheduleIdleShutdown()
+        })
+        res.writeHead(200,{
+          'Content-Type':'text/event-stream; charset=utf-8',
+          'Cache-Control':'no-store',
+          'Connection':'keep-alive',
+          'X-Accel-Buffering':'no'
+        })
+        return res.write('retry: 5000\n\n')
+      }
       if(req.url==='/usage'&&usage)return res.writeHead(307,{Location:'/usage/'}).end()
       if(req.url==='/activity'||req.url.startsWith('/usage/')){
         if(!usage)return res.writeHead(404,{'Cache-Control':'no-store'}).end()
@@ -80,6 +129,18 @@ export function webServer(download,coffeeOptions,usageOptions,previous){
     }
   })
   if(usage)server.once('close',usage.close)
+  if(idleAfterMs){
+    scheduleIdleShutdown()
+    heartbeatTimer=setInterval(()=>{
+      for(const response of frontendConnections)
+        if(!response.destroyed&&!response.writableEnded)response.write(': heartbeat\n\n')
+    },60_000)
+    heartbeatTimer.unref?.()
+    server.once('close',()=>{
+      clearTimeout(idleTimer)
+      clearInterval(heartbeatTimer)
+    })
+  }
   return server
 }
 

@@ -1,0 +1,11 @@
+html[lang="zh-CN"] .garment-inspector [aria-busy="true"]::after {
+  content: "正在拟合…" !important;
+}
+
+html[lang="zh-CN"] .show-clothes .tlabel::after {
+  content: "服装" !important;
+}
+
+html[lang="zh-CN"] .show-hair .tlabel::after {
+  content: "头发" !important;
+}

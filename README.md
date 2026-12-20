@@ -48,6 +48,12 @@ Sculpt a smile. Comb and trim individual locks of hair. Draw a 2D pattern, sew t
 
 The local browser preview opens Petite in desktop Chrome or Edge without Companion. You choose where to save your projects. Native tools such as [cloth simulation](docs/companion.md#optional-models-and-solvers) still use Companion.
 
+## 简体中文界面
+
+本地编辑器内置简体中文翻译，启动后默认显示简体中文。点击右下角的 **EN** 圆形按钮可切换为英文；再次点击 **简中** 可切回中文，选择会保存在当前浏览器中。无需安装 Chrome 或 Edge 翻译扩展。
+
+翻译模块和词典位于 `src/platform/localization/`。项目上游更新后，已有翻译随 Git 版本保留；如果上游新增或改写界面文案，需要在词典中补充对应翻译。
+
 ## Run locally
 
 Use **Node.js 22.12 or newer**. This preview needs a private asset directory. From the repository root, run
