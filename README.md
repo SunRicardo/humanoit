@@ -48,11 +48,11 @@ Sculpt a smile. Comb and trim individual locks of hair. Draw a 2D pattern, sew t
 
 The local browser preview opens Petite in desktop Chrome or Edge without Companion. You choose where to save your projects. Native tools such as [cloth simulation](docs/companion.md#optional-models-and-solvers) still use Companion.
 
-## 简体中文界面
+## 多语言界面
 
-本地编辑器内置简体中文翻译，启动后默认显示简体中文。点击右下角的 **EN** 圆形按钮可切换为英文；再次点击 **简中** 可切回中文，选择会保存在当前浏览器中。无需安装 Chrome 或 Edge 翻译扩展。
+编辑器内置简体中文、繁体中文、日语、韩语和英文界面。使用页面右下角的语言菜单即可切换，选择会保存在当前浏览器中。无需安装 Chrome 或 Edge 翻译扩展。若使用独立浏览器扩展，请加载 `plugins/humanoit-zh-CN/` 目录，并在该目录更新后从扩展管理页重新加载。
 
-翻译模块和词典位于 `src/platform/localization/`。项目上游更新后，已有翻译随 Git 版本保留；如果上游新增或改写界面文案，需要在词典中补充对应翻译。
+共享运行时和词典位于 `plugins/humanoit-zh-CN/`，项目内置入口位于 `src/platform/localization/`。上游更新后已有译文会保留；新增文案如尚未补入对应语种词典，会显示英文原文。
 
 ## Run locally
 

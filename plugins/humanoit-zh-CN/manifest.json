@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Humanoit 简体中文",
-  "version": "1.3.0",
-  "description": "为 Humanoit 网页编辑器添加本地简体中文界面。",
+  "name": "Humanoit 多语言界面",
+  "version": "1.4.0",
+  "description": "为 Humanoit 编辑器提供简体中文、繁体中文、日语、韩语和英文界面切换。",
   "permissions": [
     "storage"
   ],
@@ -18,6 +18,10 @@
         "zh-CN-extra.js",
         "zh-CN-ui.js",
         "zh-CN-global.js",
+        "zh-TW.js",
+        "ja.js",
+        "ko.js",
+        "locale-runtime.js",
         "canvas-bridge.js"
       ],
       "run_at": "document_start",
@@ -37,6 +41,10 @@
         "zh-CN-extra.js",
         "zh-CN-ui.js",
         "zh-CN-global.js",
+        "zh-TW.js",
+        "ja.js",
+        "ko.js",
+        "locale-runtime.js",
         "content.js"
       ],
       "run_at": "document_idle"

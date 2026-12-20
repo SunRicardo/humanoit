@@ -1,11 +1,14 @@
-html[lang="zh-CN"] .garment-inspector [aria-busy="true"]::after {
-  content: "正在拟合…" !important;
-}
+html:lang(zh-CN) .garment-inspector [aria-busy="true"]::after,
+html:lang(zh-TW) .garment-inspector [aria-busy="true"]::after { content: "正在拟合…" !important; }
+html:lang(ja) .garment-inspector [aria-busy="true"]::after { content: "フィッティング中…" !important; }
+html:lang(ko) .garment-inspector [aria-busy="true"]::after { content: "피팅 중…" !important; }
 
-html[lang="zh-CN"] .show-clothes .tlabel::after {
-  content: "服装" !important;
-}
+html:lang(zh-CN) .show-clothes .tlabel::after { content: "服装" !important; }
+html:lang(zh-TW) .show-clothes .tlabel::after { content: "服裝" !important; }
+html:lang(ja) .show-clothes .tlabel::after { content: "衣装" !important; }
+html:lang(ko) .show-clothes .tlabel::after { content: "의상" !important; }
 
-html[lang="zh-CN"] .show-hair .tlabel::after {
-  content: "头发" !important;
-}
+html:lang(zh-CN) .show-hair .tlabel::after { content: "头发" !important; }
+html:lang(zh-TW) .show-hair .tlabel::after { content: "頭髮" !important; }
+html:lang(ja) .show-hair .tlabel::after { content: "髪" !important; }
+html:lang(ko) .show-hair .tlabel::after { content: "머리카락" !important; }

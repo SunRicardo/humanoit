@@ -50,7 +50,7 @@ export default Object.freeze({
   "The surface curves between sections on both sides of the body. Positive values extend the chosen edge.": "此曲面会在身体两侧的分区之间平滑过渡。正值会向外扩展所选边缘。",
   "Advanced Humanoit controls for Creator’s local shape modes. The ±3 editing interval is a studio setting. Paired limbs change together.": "用于 Creator 局部形体模式的 Humanoit 高级控制。±3 的调整范围是工作室设定；成对的四肢会一起变化。",
   "Identity region": "身份区域",
-  "Regional identity": "局部身份形体",
+  "Regional identity": "局部体型特征",
   "Neck & head": "颈部与头部",
   "Back & shoulders": "背部与肩部",
   "Joint placement": "关节位置",
